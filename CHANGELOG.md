@@ -4,7 +4,21 @@ All notable changes to `laravel-bexio` will be documented in this file.
 
 ## Unreleased
 
-- Breaking: PHP 8.3–8.4 are no longer supported; PHP 8.5 is required.
+### ⚠️ Breaking Changes
+
+- PHP 8.3–8.4 are no longer supported; PHP 8.5 is required.
+
+### Added
+
+- Added document-generic default-position and subposition create requests with
+  dedicated input and response DTOs. The existing invoice-namespaced request
+  classes remain available, but are deprecated.
+
+### Fixed
+
+- Invoice creation serializes typed positions correctly and sends only writable fields (#78).
+- Nested article and custom positions keep their `parent_id` (#79).
+- Quote creation rejects unknown position types and keeps `parent_id` / `is_optional`.
 
 ## 20260618 | v14.0
 
