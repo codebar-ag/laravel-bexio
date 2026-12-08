@@ -176,3 +176,28 @@ it('sends only writable invoice fields that were set', function (): void {
         'positions' => [],
     ]);
 });
+
+it('keeps the parent of nested inline invoice positions', function (): void {
+    $invoice = InvoiceDTO::fromArray([
+        'title' => 'Nested invoice',
+        'contact_id' => 14,
+        'user_id' => 1,
+        'positions' => [
+            NewInvoicePositionDTO::fromArray([
+                'type' => 'KbPositionCustom',
+                'amount' => '1.000000',
+                'text' => 'Nested position',
+                'unit_price' => '2.500000',
+                'parent_id' => 7,
+            ]),
+        ],
+    ]);
+
+    expect((new CreateAnInvoiceRequest($invoice))->defaultBody()['positions'])->toEqual([[
+        'type' => 'KbPositionCustom',
+        'amount' => '1.000000',
+        'text' => 'Nested position',
+        'unit_price' => '2.500000',
+        'parent_id' => 7,
+    ]]);
+});

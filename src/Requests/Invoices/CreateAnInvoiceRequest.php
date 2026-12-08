@@ -92,6 +92,7 @@ class CreateAnInvoiceRequest extends Request implements HasBody
                 'text',
                 'unit_price',
                 'discount_in_percent',
+                'parent_id',
             ],
             'KbPositionArticle' => [
                 'amount',
@@ -102,10 +103,13 @@ class CreateAnInvoiceRequest extends Request implements HasBody
                 'unit_price',
                 'discount_in_percent',
                 'article_id',
+                'is_optional',
+                'parent_id',
             ],
             'KbPositionText' => [
                 'text',
                 'show_pos_nr',
+                'parent_id',
             ],
             'KbPositionSubtotal' => [
                 'text',
