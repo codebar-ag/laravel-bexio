@@ -82,13 +82,14 @@ Bexio is a cloud-based simple business software for the self-employed, small bus
 
 | Package release | PHP (Composer constraint) | Laravel |
 |-----------------|---------------------------|---------|
+| **v15.x** | `8.5.*` | **^13.0** |
 | **v14.x** | `8.3.*\|8.4.*\|8.5.*` | **^13.0** |
 | **v13.x** | `8.3.*\|8.4.*\|8.5.*` | **^13.0** |
 | **v12.x** | `8.2.*\|8.3.*\|8.4.*` | **^12.0** |
 | **v11.x** | `8.2.*\|8.3.*` | **^11.0** |
 | **v1.x** | `^8.2` | **^10.0** |
 
-Install a package version whose row matches your application’s PHP and Laravel versions. The **current** major release is **v14.x** (see [Packagist](https://packagist.org/packages/codebar-ag/laravel-bexio) for the exact tag).
+Install a package version whose row matches your application’s PHP and Laravel versions. The **current** major release is **v15.x** (see [Packagist](https://packagist.org/packages/codebar-ag/laravel-bexio) for the exact tag).
 
 ## Authentication
 
