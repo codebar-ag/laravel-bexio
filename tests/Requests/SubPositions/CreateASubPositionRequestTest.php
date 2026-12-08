@@ -43,3 +43,21 @@ it('creates a sub position for any supported document type', function (): void {
         ->and($position->show_pos_prices)->toBeTrue()
         ->and($position->total_sum)->toBe('25.000000');
 });
+
+it('omits sub position fields that were not set', function (): void {
+    $request = new CreateASubPositionRequest(
+        kb_document_type: 'kb_invoice',
+        document_id: 123,
+        position: new CreateEditSubPositionDTO(text: 'Meals'),
+    );
+
+    expect($request->defaultBody())->toBe(['text' => 'Meals']);
+});
+
+it('rejects unsupported document types for sub positions', function (): void {
+    expect(fn () => new CreateASubPositionRequest(
+        kb_document_type: 'kb_bill',
+        document_id: 123,
+        position: new CreateEditSubPositionDTO(text: 'Meals'),
+    ))->toThrow(InvalidArgumentException::class, 'Unsupported document type: kb_bill');
+});

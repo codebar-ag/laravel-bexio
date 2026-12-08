@@ -5,6 +5,7 @@ namespace CodebarAg\Bexio\Requests\DefaultPositions;
 use CodebarAg\Bexio\Dto\DefaultPositions\CreateEditDefaultPositionDTO;
 use CodebarAg\Bexio\Dto\DefaultPositions\DefaultPositionDTO;
 use Exception;
+use InvalidArgumentException;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -17,11 +18,20 @@ class CreateADefaultPositionRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
+    /**
+     * Document types that support this position endpoint.
+     */
+    public const DOCUMENT_TYPES = ['kb_offer', 'kb_order', 'kb_invoice'];
+
     public function __construct(
         public readonly string $kb_document_type,
         public readonly int $document_id,
         public readonly CreateEditDefaultPositionDTO $position,
-    ) {}
+    ) {
+        if (! in_array($kb_document_type, self::DOCUMENT_TYPES, true)) {
+            throw new InvalidArgumentException("Unsupported document type: {$kb_document_type}");
+        }
+    }
 
     public function resolveEndpoint(): string
     {

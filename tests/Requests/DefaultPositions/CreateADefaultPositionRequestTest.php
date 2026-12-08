@@ -57,3 +57,24 @@ it('creates a default position for any supported document type', function (): vo
         ->and($position->type)->toBe('KbPositionCustom')
         ->and($position->parent_id)->toBe(99);
 });
+
+it('omits default position fields that were not set', function (): void {
+    $request = new CreateADefaultPositionRequest(
+        kb_document_type: 'kb_invoice',
+        document_id: 123,
+        position: new CreateEditDefaultPositionDTO(text: 'Lunch', unit_price: '12.50'),
+    );
+
+    expect($request->defaultBody())->toBe([
+        'text' => 'Lunch',
+        'unit_price' => '12.50',
+    ]);
+});
+
+it('rejects unsupported document types for default positions', function (): void {
+    expect(fn () => new CreateADefaultPositionRequest(
+        kb_document_type: 'kb_bill',
+        document_id: 123,
+        position: new CreateEditDefaultPositionDTO(text: 'Lunch'),
+    ))->toThrow(InvalidArgumentException::class, 'Unsupported document type: kb_bill');
+});

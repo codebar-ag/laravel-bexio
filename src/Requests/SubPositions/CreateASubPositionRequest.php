@@ -5,6 +5,7 @@ namespace CodebarAg\Bexio\Requests\SubPositions;
 use CodebarAg\Bexio\Dto\SubPositions\CreateEditSubPositionDTO;
 use CodebarAg\Bexio\Dto\SubPositions\SubPositionDTO;
 use Exception;
+use InvalidArgumentException;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -17,11 +18,20 @@ class CreateASubPositionRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
+    /**
+     * Document types that support this position endpoint.
+     */
+    public const DOCUMENT_TYPES = ['kb_offer', 'kb_order', 'kb_invoice'];
+
     public function __construct(
         public readonly string $kb_document_type,
         public readonly int $document_id,
         public readonly CreateEditSubPositionDTO $position,
-    ) {}
+    ) {
+        if (! in_array($kb_document_type, self::DOCUMENT_TYPES, true)) {
+            throw new InvalidArgumentException("Unsupported document type: {$kb_document_type}");
+        }
+    }
 
     public function resolveEndpoint(): string
     {
@@ -30,7 +40,9 @@ class CreateASubPositionRequest extends Request implements HasBody
 
     public function defaultBody(): array
     {
-        return $this->position->toArray();
+        return collect($this->position->toArray())
+            ->filter(fn ($value) => $value !== null)
+            ->toArray();
     }
 
     public function createDtoFromResponse(Response $response): SubPositionDTO
