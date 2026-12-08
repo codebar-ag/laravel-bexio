@@ -82,14 +82,20 @@ Bexio is a cloud-based simple business software for the self-employed, small bus
 
 | Package release | PHP (Composer constraint) | Laravel |
 |-----------------|---------------------------|---------|
-| **v15.x** | `8.5.*` | **^13.0** |
-| **v14.x** | `8.3.*\|8.4.*\|8.5.*` | **^13.0** |
+| **v14.5+** | `^8.5` (8.5, 8.6 and later) | **^13.0** |
+| **v14.0–v14.4** | `8.3.*\|8.4.*\|8.5.*` | **^13.0** |
 | **v13.x** | `8.3.*\|8.4.*\|8.5.*` | **^13.0** |
 | **v12.x** | `8.2.*\|8.3.*\|8.4.*` | **^12.0** |
 | **v11.x** | `8.2.*\|8.3.*` | **^11.0** |
 | **v1.x** | `^8.2` | **^10.0** |
 
-Install a package version whose row matches your application’s PHP and Laravel versions. The **current** major release is **v15.x** (see [Packagist](https://packagist.org/packages/codebar-ag/laravel-bexio) for the exact tag).
+Install a package version whose row matches your application’s PHP and Laravel versions. The **current** release is **v14.x**: from **v14.5** on it supports PHP 8.5 and later (8.6 included) with Laravel 13 only (see [Packagist](https://packagist.org/packages/codebar-ag/laravel-bexio) for the exact tag). Applications on PHP 8.3 or 8.4 stay on v14.4; Composer picks that version for them automatically.
+
+### Upgrading to v14.5
+
+Only the requirements changed: v14.5 needs PHP 8.5 and Laravel 13. Existing code keeps working; the
+invoice-namespaced default-position and subposition requests are deprecated in favour of the new
+document-generic requests (see the [CHANGELOG](CHANGELOG.md)).
 
 ## Authentication
 
