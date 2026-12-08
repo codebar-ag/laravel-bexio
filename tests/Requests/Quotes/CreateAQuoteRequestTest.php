@@ -87,3 +87,46 @@ it('can perform the request', closure: function () {
 
     Saloon::assertSent(CreateAQuoteRequest::class);
 })->group('quotes');
+
+it('keeps nesting and optional flags on quote positions', function (): void {
+    $quote = QuoteDTO::fromArray([
+        'title' => 'Nested quote',
+        'contact_id' => 14,
+        'user_id' => 1,
+        'positions' => [
+            [
+                'type' => 'KbPositionCustom',
+                'id' => 99,
+                'amount' => '1',
+                'text' => 'Optional extra',
+                'unit_price' => '10.00',
+                'is_optional' => true,
+                'parent_id' => 7,
+                'position_total' => '10.00',
+            ],
+        ],
+    ]);
+
+    expect((new CreateAQuoteRequest($quote))->defaultBody()['positions'])->toEqual([[
+        'type' => 'KbPositionCustom',
+        'amount' => '1',
+        'text' => 'Optional extra',
+        'unit_price' => '10.00',
+        'is_optional' => true,
+        'parent_id' => 7,
+    ]]);
+});
+
+it('rejects unsupported quote position types instead of sending them unfiltered', function (): void {
+    $quote = QuoteDTO::fromArray([
+        'title' => 'Bad quote',
+        'contact_id' => 14,
+        'user_id' => 1,
+        'positions' => [
+            ['type' => 'UnsupportedPosition', 'text' => 'Must not be sent'],
+        ],
+    ]);
+
+    expect(fn (): array => (new CreateAQuoteRequest($quote))->defaultBody())
+        ->toThrow(InvalidArgumentException::class, 'Unsupported quote position type: UnsupportedPosition');
+});

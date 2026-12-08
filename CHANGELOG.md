@@ -2,6 +2,10 @@
 
 All notable changes to `laravel-bexio` will be documented in this file.
 
+## Unreleased
+
+- Breaking: PHP 8.3–8.4 are no longer supported; PHP 8.5 is required.
+
 ## 20260618 | v14.0
 
 This is a **MAJOR** release with breaking changes. All DTOs and fixtures were reconciled

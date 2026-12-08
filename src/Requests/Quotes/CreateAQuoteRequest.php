@@ -6,6 +6,7 @@ use CodebarAg\Bexio\Dto\ItemPositions\Abstractions\OfferPositionDTO;
 use CodebarAg\Bexio\Dto\Quotes\QuoteDTO;
 use Exception;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -83,6 +84,8 @@ class CreateAQuoteRequest extends Request implements HasBody
                 'text',
                 'unit_price',
                 'discount_in_percent',
+                'is_optional',
+                'parent_id',
             ],
             'KbPositionArticle' => [
                 'amount',
@@ -93,10 +96,13 @@ class CreateAQuoteRequest extends Request implements HasBody
                 'unit_price',
                 'discount_in_percent',
                 'article_id',
+                'is_optional',
+                'parent_id',
             ],
             'KbPositionText' => [
                 'text',
                 'show_pos_nr',
+                'parent_id',
             ],
             'KbPositionSubtotal' => [
                 'text',
@@ -117,8 +123,8 @@ class CreateAQuoteRequest extends Request implements HasBody
             $positionCollection = collect($positionData);
             $type = $positionCollection->get('type');
 
-            if (! isset($allowedKeys[$type])) {
-                return $positionCollection->toArray();
+            if (! is_string($type) || ! isset($allowedKeys[$type])) {
+                throw new InvalidArgumentException('Unsupported quote position type: '.(is_string($type) ? $type : get_debug_type($type)));
             }
 
             return $positionCollection->only(
