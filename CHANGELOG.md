@@ -2,11 +2,19 @@
 
 All notable changes to `laravel-bexio` will be documented in this file.
 
-## Unreleased
+## v14.5.0 - 2026-12-08
 
 ### ⚠️ Breaking Changes
 
-- PHP 8.3–8.4 are no longer supported; PHP 8.5 is required.
+- PHP 8.5 and Laravel 13 are required; older versions are no longer supported. PHP 8.3 and 8.4
+  support is dropped (`"php": "8.5.*"`); applications on PHP 8.3/8.4 stay on v14.4.
+
+### Dependencies
+
+- `require.php` narrowed from `8.3.*|8.4.*|8.5.*` to `8.5.*`; `illuminate/contracts` and
+  `illuminate/support` stay `^13.0`. `composer update` on PHP 8.5 resolves cleanly; no other
+  constraint changed.
+- CI tests PHP 8.5 only.
 
 ### Added
 
