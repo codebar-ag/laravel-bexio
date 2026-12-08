@@ -46,6 +46,7 @@ class CreateAnInvoiceRequest extends Request implements HasBody
     protected function filterInvoice(Collection $invoice): array
     {
         $filteredInvoice = $invoice->only(keys: [
+            'document_nr',
             'title',
             'contact_id',
             'contact_sub_id',
@@ -63,12 +64,11 @@ class CreateAnInvoiceRequest extends Request implements HasBody
             'show_position_taxes',
             'is_valid_from',
             'is_valid_to',
+            'contact_address_manual',
             'reference',
             'api_reference',
-            'viewed_by_client_at',
             'template_slug',
-            'positions',
-        ]);
+        ])->filter(fn ($value) => $value !== null);
 
         $positions = $invoice->get('positions');
 

@@ -155,3 +155,24 @@ it('rejects unsupported invoice position types instead of leaking unfiltered fie
     expect(fn (): array => (new CreateAnInvoiceRequest($invoice))->defaultBody())
         ->toThrow(InvalidArgumentException::class, 'Unsupported invoice position type: UnsupportedPosition');
 });
+
+it('sends only writable invoice fields that were set', function (): void {
+    $invoice = InvoiceDTO::fromArray([
+        'document_nr' => 'RE-00042',
+        'title' => 'Whitelist test',
+        'contact_id' => 14,
+        'user_id' => 1,
+        'contact_address_manual' => "codebar Solutions AG\nBahnhofstrasse 1",
+        'viewed_by_client_at' => '2026-12-01 10:00:00',
+        'positions' => [],
+    ]);
+
+    expect((new CreateAnInvoiceRequest($invoice))->defaultBody())->toBe([
+        'document_nr' => 'RE-00042',
+        'title' => 'Whitelist test',
+        'contact_id' => 14,
+        'user_id' => 1,
+        'contact_address_manual' => "codebar Solutions AG\nBahnhofstrasse 1",
+        'positions' => [],
+    ]);
+});
